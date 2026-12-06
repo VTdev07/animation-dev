@@ -1,0 +1,7 @@
+{
+  "name": "animation-dev",
+  "owner": { "name": "animation-dev" },
+  "plugins": [
+    { "name": "animation-dev", "source": "./", "description": "Animação web em português: GSAP, Three.js, CSS e scroll." }
+  ]
+}

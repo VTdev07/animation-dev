@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Three.js básico</title>
+<style>body{margin:0;background:#0e0e12;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170/examples/jsm/"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+
+const cena = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 1, 5);
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+document.body.appendChild(renderer.domElement);
+
+cena.add(new THREE.AmbientLight(0xffffff, 0.4));
+const sol = new THREE.DirectionalLight(0xffffff, 2); sol.position.set(3, 5, 2); cena.add(sol);
+
+const forma = new THREE.Mesh(new THREE.TorusKnotGeometry(0.8, 0.28, 160, 24),
+  new THREE.MeshStandardMaterial({ color: 0xf2c14e, roughness: 0.3, metalness: 0.4 }));
+cena.add(forma);
+
+const n = 1500, pos = new Float32Array(n * 3).map(() => (Math.random() - 0.5) * 16);
+const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+const estrelas = new THREE.Points(g, new THREE.PointsMaterial({ size: 0.03, color: 0xffffff }));
+cena.add(estrelas);
+
+const controles = new OrbitControls(camera, renderer.domElement); controles.enableDamping = true;
+const parado = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const relogio = new THREE.Clock();
+renderer.setAnimationLoop(() => {
+  const t = relogio.getElapsedTime();
+  if (!parado) { forma.rotation.x = t * 0.3; forma.rotation.y = t * 0.5; estrelas.rotation.y = t * 0.02; }
+  controles.update();
+  renderer.render(cena, camera);
+});
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight; camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+</script></body></html>

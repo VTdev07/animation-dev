@@ -1,0 +1,8 @@
+{
+  "name": "animation-dev",
+  "version": "1.0.0",
+  "description": "Animação para web em português pelo Claude Code: GSAP, Three.js (3D), CSS e animações de scroll. Cria páginas animadas prontas para abrir no navegador.",
+  "author": { "name": "animation-dev" },
+  "license": "MIT",
+  "keywords": ["animacao", "gsap", "threejs", "3d", "css", "scroll", "scrolltrigger", "lenis"]
+}
