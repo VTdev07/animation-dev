@@ -27,3 +27,13 @@ Peça em português, por exemplo:
 - "quando eu rolar, a imagem fica parada e o texto vai trocando"
 
 O Claude cria os arquivos em `./animacoes/<nome>/index.html` e abre no navegador. Não precisa instalar nada além do Claude Code, porque as bibliotecas são carregadas da internet (CDN).
+
+## Licença
+O código deste plugin está sob a licença [MIT](LICENSE): pode usar, copiar e modificar à vontade, mantendo o aviso de licença.
+
+As bibliotecas que as páginas carregam têm licenças próprias:
+- **Three.js** e **Lenis**: MIT.
+- **GSAP**: gratuito, inclusive para uso comercial, pela licença "Standard No Charge" da GreenSock/Webflow.
+
+## Segurança
+Veja [SECURITY.md](SECURITY.md). Em resumo: o plugin não usa chaves nem senhas e não envia dados para lugar nenhum.
