@@ -11,7 +11,7 @@ Ele sabe trabalhar com:
 ## Instalar
 No Claude Code:
 ```
-/plugin marketplace add DONO/animation-dev
+/plugin marketplace add VTdev07/animation-dev
 /plugin install animation-dev@animation-dev
 ```
 Sem GitHub, a partir de uma pasta no computador:
